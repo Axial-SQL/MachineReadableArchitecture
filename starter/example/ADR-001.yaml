@@ -1,0 +1,7 @@
+id: ADR-001
+kind: architecture
+title: Order revisions govern refresh ordering
+reason: Two successful requests for the same order may complete out of order.
+decision: Compare revisions within the current authorized order view. Clear the view immediately if access is denied.
+consequences: The API must return a consistent status and revision. Reset comparison state when switching orders. Verify the service guarantee before release.
+rules: [ORD-001, ORD-002, ORD-003, API-001]

@@ -1,0 +1,9 @@
+[
+  {
+    "method": "GET",
+    "route": "/api/orders/{orderId}",
+    "declaredPolicy": "OrderReader",
+    "handler": "src/orders/read-handler.ts",
+    "design": "api.orders"
+  }
+]

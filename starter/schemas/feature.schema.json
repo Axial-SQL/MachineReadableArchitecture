@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feature, policy or architecture contract",
+  "description": "Paths are relative to the repository root. Validate ownership, references and history separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "purpose",
+    "owns",
+    "depends_on",
+    "rules"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "\\S"
+    },
+    "purpose": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "\\S"
+    },
+    "owns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "entrypoints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "docs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "rules": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3,}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "feature",
+          "require",
+          "given",
+          "expect",
+          "tests"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "observed",
+              "proposed",
+              "accepted",
+              "retired"
+            ]
+          },
+          "feature": {
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "require": {
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "given": {
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "expect": {
+            "type": "string",
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2000,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          }
+        },
+        "if": {
+          "properties": {
+            "state": {
+              "const": "accepted"
+            }
+          },
+          "required": [
+            "state"
+          ]
+        },
+        "then": {
+          "properties": {
+            "tests": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

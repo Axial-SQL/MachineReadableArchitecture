@@ -1,0 +1,30 @@
+# Fictional example. Paths refer to the receiving project's repository root.
+id: web.order-status
+title: Order status
+purpose: Show the latest authorized state of the selected order.
+owns: [src/orders/status-view.ts]
+depends_on: [api.orders]
+entrypoints: ['/orders/{orderId}']
+data: [orderId, revision, status]
+rules:
+  ORD-001:
+    state: accepted
+    feature: Response ordering
+    require: Within one authorized order view, ignore older revisions.
+    given: Revision 42 says Cancelled, then revision 41 says Shipped.
+    expect: Keep Cancelled at revision 42 and show a stale response warning.
+    tests: [tests/orders/status-view.test.ts]
+  ORD-002:
+    state: accepted
+    feature: Loss of authorization
+    require: Clear protected order details and stale warnings on access denial.
+    given: The user has viewed an order and a refresh returns HTTP 403.
+    expect: Show access denied with no order status, revision or stale warning.
+    tests: [tests/orders/status-view.test.ts]
+  ORD-003:
+    state: accepted
+    feature: Recovery
+    require: Clear a stale response warning on the next valid newer revision.
+    given: Revision 42 is displayed, revision 41 arrives, then revision 43 arrives.
+    expect: Display the state at revision 43 and remove the warning.
+    tests: [tests/orders/status-view.test.ts]

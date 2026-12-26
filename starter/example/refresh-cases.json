@@ -1,0 +1,28 @@
+{
+  "older-response": {
+    "rule": "ORD-001",
+    "steps": [
+      {"http": 200, "orderId": "A", "revision": 42, "status": "Cancelled"},
+      {"http": 200, "orderId": "A", "revision": 41, "status": "Shipped"}
+    ],
+    "expect": {"visibleStatus": "Cancelled", "revision": 42, "notice": "stale-response"}
+  },
+  "access-revoked": {
+    "rule": "ORD-002",
+    "steps": [
+      {"http": 200, "orderId": "A", "revision": 42, "status": "Cancelled"},
+      {"http": 200, "orderId": "A", "revision": 41, "status": "Shipped"},
+      {"http": 403}
+    ],
+    "expect": {"visibleStatus": null, "revision": null, "notice": "access-denied"}
+  },
+  "recovery": {
+    "rule": "ORD-003",
+    "steps": [
+      {"http": 200, "orderId": "A", "revision": 42, "status": "Cancelled"},
+      {"http": 200, "orderId": "A", "revision": 41, "status": "Shipped"},
+      {"http": 200, "orderId": "A", "revision": 43, "status": "Refunded"}
+    ],
+    "expect": {"visibleStatus": "Refunded", "revision": 43, "notice": "none"}
+  }
+}

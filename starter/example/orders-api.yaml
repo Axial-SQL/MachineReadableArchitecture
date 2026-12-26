@@ -1,0 +1,22 @@
+id: api.orders
+title: Order read service
+purpose: Return one order and its revision to an authorized reader.
+owns: [src/orders/read-handler.ts]
+depends_on: []
+entrypoints: ['GET /api/orders/{orderId}']
+data: [orderId, revision, status]
+rules:
+  API-001:
+    state: observed
+    feature: Versioned reads
+    require: Return the order revision with the state read at that revision.
+    given: An authorized reader requests order A at revision 42.
+    expect: The response contains order A, revision 42 and the corresponding status.
+    tests: []
+  API-002:
+    state: proposed
+    feature: Conditional requests
+    require: Avoid sending an unchanged order to an authorized client with a matching version.
+    given: The caller still has permission and submits a matching entity tag.
+    expect: Return HTTP 304 without an order body.
+    tests: []
